@@ -95,7 +95,7 @@
 # hyprland_backports_uri: http://deb.debian.org/debian
 # hyprland_packages:
 #   - hyprland
-# hyprland_copr: solopasha/hyprland
+# hyprland_copr: nikromen/hyprland
 # hyprland_packages_fedora:
 #   - hyprland
 #   - xdg-desktop-portal-hyprland
