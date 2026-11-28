@@ -47,6 +47,10 @@
 # opencode_claude_src: "{{ opencode_dotfiles_root }}/.claude/"
 # opencode_claude_dst: .claude
 
+# omp_installer_url: "https://omp.sh/install"
+# omp_installer_path: /tmp/omp-install.sh
+# omp_cli_bin: .local/bin/omp
+
 # unity_enable_vscode: true
 # unity_key_url: "https://hub.unity3d.com/linux/keys/public"
 # unity_key_path: "/usr/share/keyrings/Unity_Technologies_ApS.gpg"

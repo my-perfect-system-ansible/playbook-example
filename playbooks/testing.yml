@@ -23,6 +23,7 @@
     
     # pi agent
     # - odem.development.pi
+    # - odem.development.omp
     # - odem.alloy.install
     # - odem.alloy.host
     # - odem.alloy.docker

@@ -1,0 +1,7 @@
+---
+- name: Configure development tools (minimal)
+  hosts: all
+  become: true
+
+  roles:
+    - odem.development.omp

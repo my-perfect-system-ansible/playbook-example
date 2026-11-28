@@ -199,6 +199,9 @@ desktop_full inventory='home' *args:
 hardening inventory='home' *args:
     {{just_executable()}} run {{inventory}} hardening {{args}}
 
+development_minimal inventory='home' *args:
+    {{just_executable()}} run {{inventory}} development_minimal {{args}}
+
 services inventory='home' *args:
     {{just_executable()}} run {{inventory}} services {{args}}
 
