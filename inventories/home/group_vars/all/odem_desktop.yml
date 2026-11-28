@@ -34,6 +34,7 @@
 #   - firefox
 #   - evince
 #   - autorandr
+#   - xset
 #   - picom
 #   - ddcutil
 # essentials_packages_sound:
