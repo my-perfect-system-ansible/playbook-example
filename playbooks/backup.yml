@@ -1,0 +1,7 @@
+---
+- name: Restore per-user backups
+  hosts: all
+  become: true
+
+  roles:
+    - odem.os.backup

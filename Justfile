@@ -202,6 +202,9 @@ hardening inventory='home' *args:
 development_minimal inventory='home' *args:
     {{just_executable()}} run {{inventory}} development_minimal {{args}}
 
+backup inventory='home' *args:
+    {{just_executable()}} run {{inventory}} backup {{args}}
+
 services inventory='home' *args:
     {{just_executable()}} run {{inventory}} services {{args}}
 

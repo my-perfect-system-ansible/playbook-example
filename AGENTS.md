@@ -332,6 +332,7 @@ playbook-example/
 │   ├── hardening.yml          #   odem.hardening.firewall (+ commented rest)
 │   ├── wazuh.yml              #   wazuh agent (ad-hoc)
 │   ├── development_minimal.yml #   odem.development.omp
+│   ├── backup.yml             #   odem.os.backup restore (SSH keys, bookmarks, home)
 │   ├── all.yml                #   bootstrap → terminal_full → services → alloy → hardening
 │   └── testing.yml            #   ad-hoc role testing (mostly commented)
 └── inventories/
