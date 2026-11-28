@@ -8,6 +8,7 @@
 # Recipes are thin wrappers — the logic lives in scripts/:
 #   run-playbook.bash / check-playbooks.bash    playbook runs + syntax checks
 #   install-collections.bash                   odem-* build + force-install
+#   install-galaxy.bash                        current Galaxy versions (consumer mode)
 #   vault.bash                                  vault lifecycle + password resolution
 #   git.bash                                    cross-repo git ops (clone|status|pull|commit)
 #   bootstrap-machine.bash                      fresh-machine bootstrap: prereqs + fetch every repo
@@ -57,11 +58,17 @@ run inventory playbook *args:
 check inventory='home':
     scripts/check-playbooks.bash "{{inventory}}"
 
-# Force build + force-install every sibling odem-* collection into the local
-# collections path — the path every inventories/<name>/ansible.cfg picks up
-# via collections_path (scripts/install-collections.bash).
-install-forced collections_path="../.ansible/ansible_collections":
+# Force build + force-install every sibling odem-* repo (development mode)
+# into the local collections path — the path every inventories/<name>/
+# ansible.cfg picks up via collections_path (scripts/install-collections.bash).
+install-repo collections_path="../.ansible/ansible_collections":
     scripts/install-collections.bash "{{collections_path}}"
+
+# Install the current Galaxy versions of every odem.* collection into the
+# same collections path — consumer mode; overwrites the repo builds
+# (scripts/install-galaxy.bash).
+install-galaxy collections_path="../.ansible/ansible_collections":
+    scripts/install-galaxy.bash "{{collections_path}}"
 
 # --- Collection tooling (scripts/{lint,list-roles,molecule}.bash) ---
 # The scripts iterate the seven odem-* sibling collections — the

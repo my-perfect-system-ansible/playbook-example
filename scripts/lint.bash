@@ -4,14 +4,14 @@
 # Skips repos without lint configs (.ansible-lint/.yamllint). Exits
 # non-zero if any collection fails. (Moved from manage/Justfile 2026-11-26.)
 #
-# Run `just install-forced` first so cross-collection dependencies resolve
+# Run `just install-repo` first so cross-collection dependencies resolve
 # for ansible-lint.
 set -uo pipefail
 source "$(dirname "${BASH_SOURCE[0]}")/git.bash"
 cd "$REPO_ROOT" || exit 1
 # Let ansible-lint resolve cross-collection role references (the molecule
 # converge.yml syntax-check) against the locally installed collections —
-# run `just install-forced` first.
+# run `just install-repo` first.
 export ANSIBLE_COLLECTIONS_PATH="${ANSIBLE_COLLECTIONS_PATH:-$REPO_ROOT/../.ansible/ansible_collections}"
 
 passed=0

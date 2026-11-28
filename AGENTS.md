@@ -307,10 +307,11 @@ The convention is: `user_roles_default` defines the global default per-user role
 ```
 playbook-example/
 ├── Justfile                    # thin wrappers — logic in scripts/
-├── scripts/                   # run-playbook / check-playbooks / install-collections / vault / git / machine bootstrap / publish / lint / list-roles / molecule
+├── scripts/                   # run-playbook / check-playbooks / install-collections / install-galaxy / vault / git / machine bootstrap / publish / lint / list-roles / molecule
 │   ├── run-playbook.bash      # cd inventory + vault pw resolution + ansible-playbook
 │   ├── check-playbooks.bash   # --syntax-check every playbook
-│   ├── install-collections.bash # odem-* build + force-install (install-forced)
+│   ├── install-collections.bash # odem-* build + force-install (install-repo)
+│   ├── install-galaxy.bash    # current Galaxy versions of every odem.* (install-galaxy)
 │   ├── git.bash               # cross-repo git ops clone|status|pull|commit + shared REPOS/COLLECTIONS list (moved from manage/)
 │   ├── bootstrap-machine.bash # fresh-machine bootstrap: prereqs + anchor clone + fetch every repo (sources git.bash)
 │   ├── publish.bash           # ansible-galaxy collection publish per odem-* (moved from manage/; sources git.bash)
@@ -344,7 +345,7 @@ playbook-example/
 - **One `inventory.ini` per inventory** (`ansible.cfg` sets `inventory = ./inventory.ini`). Where one host has multiple connection modes under the SAME name (home: testvm local vs ssh), a secondary `inventory_local.ini` is kept and selected via `-i`; where modes map to distinct hosts (srv: dsktest/srvtest), both are groups in `inventory.ini` (`local`, `srv`); `--limit` picks.
 - **`group_vars/all/odem_<collection>.yml`** are commented-out dumps of every collection's role defaults — the override surface. **`odem_all.yml`** holds the active cross-collection vars (`ansible_user`). Refresh the dumps with `merge-ansible-configs.bash` (mps-terminal-scripts).
 - **`host_vars/<host>.yml`** holds per-host values.
-- **ansible.cfg**: `collections_path = ./../../../.ansible:~/.ansible/collections` → picks up the `just install-forced` output from this repo.
+- **ansible.cfg**: `collections_path = ./../../../.ansible:~/.ansible/collections` → picks up the `just install-repo` / `install-galaxy` output from this repo.
 - No `galaxy.yml` — an overlay consuming the collections, not a collection.
 - **Vault**: secrets live encrypted at `inventories/<name>/group_vars/all/vault.yml` (auto-loaded for every host; the encrypted file is committed — nothing sensitive is in the repo). The password file lives INSIDE its inventory at `inventories/<name>/vault-pass` (mode 0600, **gitignored** via `.gitignore` — never commit it; written by `just vault-pass-create <inv>`); `VAULT_ASK=1` prompts instead. `ansible.cfg` deliberately sets NO `vault_password_file` — a missing file there fails EVERY ansible run eagerly (verified ansible-core 2.16: startup error even with no encrypted content, `--syntax-check` included). The Justfile passes `--vault-password-file` conditionally instead.
 
@@ -392,7 +393,8 @@ tree — they clone/update themselves during playbook runs.
 
 Recipes are thin wrappers — the logic lives in `scripts/`:
 `run-playbook.bash` (run), `check-playbooks.bash` (check),
-`install-collections.bash` (install-forced), `vault.bash` (the
+`install-collections.bash` (install-repo), `install-galaxy.bash`
+(install-galaxy), `vault.bash` (the
 `vault-*` targets), `git.bash` (the `git-*` targets, subcommands
 `clone|status|pull|commit`), `bootstrap-machine.bash` (the fresh-machine
 bootstrap; sources `git.bash`), `publish.bash` (Galaxy publish), and — moved
@@ -409,8 +411,10 @@ from `manage/` 2026-11-26 — `lint.bash` / `list-roles.bash` /
 - `just check <inventory>` — syntax-check every playbook;
   `just graph <inventory>` — inventory tree; `just list` — inventories +
   playbooks.
-- `just install-forced [collections_path]` — force build + force-install
-  every sibling `odem-*` collection into `../.ansible/ansible_collections`.
+- `just install-repo [collections_path]` — force build + force-install
+  every sibling `odem-*` repo into `../.ansible/ansible_collections`.
+- `just install-galaxy [collections_path]` — install the current Galaxy
+  versions of every `odem.*` collection into the same path (consumer mode).
 - `just list-collections [inventory]` — installed collections of that
   inventory.
 - `just list-roles` — every role in every `odem-*` collection with its
@@ -442,7 +446,8 @@ just                            # default → usage (just --list)
 just <playbook> [inv] [args…]   # playbooks/<playbook>.yml → inventories/<inv> (default: home)
 just run <inv> <playbook> …     # generic form; args pass through (--limit, -K, --check, -i)
 just check <inv>                # --syntax-check every playbook
-just install-forced             # build + install every ../odem-* into ../.ansible/ansible_collections
+just install-repo              # build + install every ../odem-* into ../.ansible/ansible_collections
+just install-galaxy            # install the current Galaxy versions of every odem.*
 just list-collections [inv]     # installed collections of inventories/<inv>
 just list-roles                 # every role in every odem-* collection with its description
 just lint                       # yamllint + ansible-lint per collection
@@ -492,7 +497,7 @@ generated stubs.
 
 ## Publishing path to Galaxy
 
-Every collection is built locally and installed into `../.ansible/ansible_collections/` via `just install-forced` in this repo. To publish:
+Every collection is built locally and installed into `../.ansible/ansible_collections/` via `just install-repo` in this repo (or `just install-galaxy` for the published Galaxy versions). To publish:
 
 1. Push each `odem-<col>/` repo to GitHub under `github.com/my-perfect-system-ansible/odem-<col>` (one repo per collection) — done.
 2. Either configure a Galaxy import on each repo and tag a release (e.g. `0.3.0`) — Galaxy auto-builds the tarball and publishes — or run `just publish`, which builds each tarball and calls `ansible-galaxy collection publish` with `GALAXY_API_TOKEN` (loaded from `.env` at this repo's root when present; template in `.env.example`).

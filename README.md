@@ -27,7 +27,8 @@ just bootstrap home                # playbooks/bootstrap.yml → inventories/hom
 just bootstrap srv --limit srv     # … limited to the `srv` group
 just run srv all --limit local     # generic form: run <inv> <playbook> [args…]
 just run home bootstrap -K         # extra args pass through to ansible-playbook
-just install-forced                # build + install the sibling odem-* collections
+just install-repo                 # build + install the sibling odem-* collections
+just install-galaxy               # install the current Galaxy versions
 just vault-pass-create home         # vault password file → inventories/home/vault-pass
 just vault-create home              # encrypted inventories/home/group_vars/all/vault.yml
 just vault-edit home                # edit it ($EDITOR); vault-view prints it
@@ -113,9 +114,11 @@ it is pure infrastructure so far.
   `desktop_{minimal,full}` → `workstation_{minimal,full}` (import chains);
   `all` chains the full server stack
   (`bootstrap → terminal_full → services → alloy → hardening`).
-- Collections are built + installed locally via `just install-forced` in
-  this repo (`../.ansible/ansible_collections`); each `ansible.cfg` picks
-  that up via `collections_path`.
+- Collections come from either `just install-repo` (force build + install
+  the sibling repos — development mode) or `just install-galaxy` (current
+  Galaxy versions — consumer mode), both into
+  `../.ansible/ansible_collections`; each `ansible.cfg` picks that up via
+  `collections_path`.
 - No `galaxy.yml` — this is an overlay consuming the `odem.*` collections.
 
 ## Documentation

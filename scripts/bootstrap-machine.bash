@@ -110,7 +110,7 @@ print_next_steps() {
 All repos fetched under ${base}. Next steps:
 
   cd ${repo_root}
-  just install-forced              # build + install every odem.* collection
+  just install-repo               # build + install every odem.* collection
   just vault-pass-create <inv>     # per inventory (inventories/<inv>/vault-pass)
   just bootstrap <inv> -K          # provision — add the host to the inventory first
 

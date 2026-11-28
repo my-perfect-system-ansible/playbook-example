@@ -2,7 +2,7 @@
 # Force build every sibling odem-* collection tarball and force-install it
 # into the local collections path — the path every inventories/<name>/
 # ansible.cfg picks up via collections_path. Called from the Justfile
-# (`just install-forced`).
+# (`just install-repo`).
 set -uo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"

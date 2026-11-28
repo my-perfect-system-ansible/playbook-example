@@ -21,7 +21,7 @@ fi
 # conditional typing (str-derived `when:`) — allow them.
 export ANSIBLE_ALLOW_BROKEN_CONDITIONALS=1
 
-# Resolve odem.* (built by `just install-forced`) AND ansible.posix
+# Resolve odem.* (installed by just install-repo / install-galaxy) AND ansible.posix
 # (molecule-docker create.yml uses ansible.posix.synchronize).
 export ANSIBLE_COLLECTIONS_PATH="$REPO_ROOT/../.ansible/ansible_collections:$HOME/.ansible/collections"
 unset ANSIBLE_COLLECTIONS_PATHS
