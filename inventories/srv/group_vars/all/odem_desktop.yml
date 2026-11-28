@@ -88,6 +88,20 @@
 #   - guitar.jpg
 #   - vorschlag.jpg
 
+# hyprland_enable_backports: true
+# hyprland_enable_copr: true
+# hyprland_enable_config: true
+# hyprland_default_release: trixie-backports
+# hyprland_backports_uri: http://deb.debian.org/debian
+# hyprland_packages:
+#   - hyprland
+# hyprland_copr: solopasha/hyprland
+# hyprland_packages_fedora:
+#   - hyprland
+#   - xdg-desktop-portal-hyprland
+# hyprland_config_src: "{{ role_path }}/files/config/hypr/"
+# hyprland_config_dst: .config/hypr
+
 # grubmenu_themes_dir: /boot/grub/themes
 # grubmenu_icons_dir: /boot/grub/icons
 # grubmenu_default_theme: anon

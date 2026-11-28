@@ -20,6 +20,9 @@
     - odem.hardening.auditd
     - odem.hardening.aide
     - odem.hardening.lockdown
+
+    # hyprland wayland compositor
+    # - odem.desktop.hyprland
     
     # pi agent
     # - odem.development.pi
