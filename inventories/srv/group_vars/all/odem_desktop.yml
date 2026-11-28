@@ -8,6 +8,8 @@
 #   - curl
 #   - gnupg
 #   - apt-transport-https
+# browser_brave_rpm_repo_url: https://brave-browser-rpm-release.s3.brave.com/brave-browser-rpm-release.s3.brave.com.repo
+# browser_brave_rpm_filename: brave-browser
 
 # essentials_packages_base:
 #   - galculator
@@ -20,6 +22,19 @@
 #   - firefox-esr
 #   - evince
 #   - autorandr
+#   - picom
+#   - ddcutil
+# essentials_packages_base_redhat:
+#   - galculator
+#   - arandr
+#   - iw
+#   - espeak
+#   - lxde-icon-theme
+#   - thunderbird
+#   - firefox
+#   - evince
+#   - autorandr
+#   - picom
 #   - ddcutil
 # essentials_packages_sound:
 #   - pulseaudio
@@ -27,6 +42,9 @@
 #   - volumeicon-alsa
 #   - vorbis-tools
 #   - libmpg123-dev
+# essentials_packages_sound_redhat:
+#   - pavucontrol
+#   - vorbis-tools
 # essentials_packages_xdg:
 #   - xdg-utils
 #   - xdg-user-dirs
@@ -37,6 +55,12 @@
 #   - network-manager-gnome
 #   - gnome-screenshot
 #   - gnome-extra-icons
+#   - gedit
+#   - gedit-plugins
+# essentials_packages_gnome_redhat:
+#   - gnome-system-monitor
+#   - network-manager-applet
+#   - gnome-screenshot
 #   - gedit
 #   - gedit-plugins
 
@@ -185,6 +209,7 @@
 #   - rofi-boot-tmux-sessionizer.bash
 #   - rofi-boot-tmux-tmuxinizer.bash
 
+# spotify_enable_flatpak: true
 # spotify_key_url: https://download.spotify.com/debian/pubkey_5384CE82BA52C83A.asc
 # spotify_repo_url: https://repository.spotify.com
 # spotify_keyring_path: /etc/apt/trusted.gpg.d/spotify.gpg
@@ -194,6 +219,9 @@
 #   - curl
 #   - gnupg
 #   - apt-transport-https
+# spotify_flatpak_id: com.spotify.Client
+# spotify_flatpak_remote: flathub
+# spotify_flatpak_remote_url: https://flathub.org/repo/flathub.flatpakrepo
 
 # thunar_packages:
 #   - thunar
