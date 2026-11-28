@@ -568,6 +568,8 @@ The following cleanup passes have been committed to the local repos:
 
 - **Machine bootstrap (2026-11-28)** — new `scripts/bootstrap-machine.bash` + `just bootstrap-machine`: the fresh-machine entry point — prerequisites (git; `python3.13` on Fedora 45+, the documented manual prerequisite now encoded), clone of the anchor repo `playbook-example` (the only hardcoded URL), then delegation to `scripts/git.bash clone` so the REPOS list stays single-sourced. Curl-able standalone, `MPS_REPO_BASE` root override (default `/srv/repo/github`). See [Machine bootstrap](#machine-bootstrap).
 
+- **Mode-clobber round 2 + qtile helper sudo-safety (2026-11-28)** — two more instances of the `remote_src: true` + directory-`src` + `mode:` bug class (see the nvim/qtile notes above): `odem.desktop.kanata` deployed `~/.config/kanata` as `drw-------` (`mode: "0600"` on the tree copy) and `odem.terminal.skeletons` deployed `/etc/mps/skeletons` as `drw-r--r--` (`mode: "0644"`) — both fixed with the established pattern (pre-create the dir, drop `mode`, keep `directory_mode`). The `mps-desktop-qtile` helper scripts `qtile-{startup,reload,restart}.bash` now resolve the *session* user's home via `SUDO_USER`/`getent` instead of `~`/`$HOME` — running them via `sudo` previously died on `import settings` (`/root/.config/qtile` is deliberately never deployed). Documented on the lightdm enable task: starting lightdm mid-play seizes the console — a fresh-host `desktop_full` run died right after the enable task (graphical-default link, autologin dropin/PAM/group and every later role skipped); re-run and let it finish. odem.desktop 0.5.1, odem.terminal 0.3.4.
+
 ## Deferred (regenerate in dedicated sessions)
 
 - Per-role / per-collection **README.md** files
