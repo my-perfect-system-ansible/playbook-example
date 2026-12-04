@@ -137,6 +137,7 @@ user_roles_default:
   desktop_lightdm: true
   desktop_rofi: true
   desktop_qtile: true
+  desktop_hyprland: true
   desktop_thunar: true
   desktop_kanata: true
   os_backup: true

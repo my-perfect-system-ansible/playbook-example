@@ -99,8 +99,14 @@
 # hyprland_packages_fedora:
 #   - hyprland
 #   - xdg-desktop-portal-hyprland
-# hyprland_config_src: "{{ role_path }}/files/config/hypr/"
+# hyprland_packages_bar:
+#   - waybar
+# hyprland_kb_layout: us
+# hyprland_kb_variant: ""
+# hyprland_kb_options: ""
 # hyprland_config_dst: .config/hypr
+# hyprland_enable_input_rescan: true
+# hyprland_input_rescan_usb_ids: []
 
 # grubmenu_themes_dir: /boot/grub/themes
 # grubmenu_icons_dir: /boot/grub/icons

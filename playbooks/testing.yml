@@ -7,6 +7,9 @@
     lockdown_enable_execute: false
 
   roles:
+    - odem.desktop.hyprland
+    - odem.desktop.trayhub
+    
     # - odem.services.docker
     # - odem.services.monitoring
     # - odem.services.openwebui
@@ -15,11 +18,11 @@
     # odem.os tweaks (former odem.optimize)
     # - odem.os.tweaks
     # odem.hardening
-    - odem.hardening.firewall
-    - odem.hardening.apparmor
-    - odem.hardening.auditd
-    - odem.hardening.aide
-    - odem.hardening.lockdown
+    # - odem.hardening.firewall
+    # - odem.hardening.apparmor
+    # - odem.hardening.auditd
+    # - odem.hardening.aide
+    # - odem.hardening.lockdown
 
     # hyprland wayland compositor
     # - odem.desktop.hyprland

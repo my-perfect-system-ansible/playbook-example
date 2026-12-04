@@ -13,6 +13,18 @@ settings_hosts_entries:
       - hive
     fqdn: hive.lokal
 
+# hyprland — mirror the system keyboard (localectl: de, nodeadkeys, compose:menu)
+hyprland_kb_layout: de
+hyprland_kb_variant: nodeadkeys
+hyprland_kb_options: "compose:menu"
+
+# hyprland — USB input rescue: devices the helper re-probes at login.
+# The Lenovo USB-C Dock Gen2's upstream USB2 hub (17ef:a392) — resetting it
+# re-enumerates the whole dock tree (Naga, K95, dock audio); fresh
+# Hyprland logins start frozen without this.
+hyprland_input_rescan_usb_ids:
+  - "17ef:a392"
+
 # group folders
 user_group_folders:
   - path: /srv

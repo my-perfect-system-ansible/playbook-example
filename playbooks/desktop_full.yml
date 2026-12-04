@@ -5,6 +5,7 @@
 
   roles:
     - odem.desktop.qtile
+    - odem.desktop.hyprland
     - odem.desktop.rofi
     - odem.desktop.thunar
     - odem.desktop.essentials
