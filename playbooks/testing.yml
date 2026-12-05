@@ -9,7 +9,7 @@
   roles:
     - odem.desktop.hyprland
     - odem.desktop.trayhub
-    
+
     # - odem.services.docker
     # - odem.services.monitoring
     # - odem.services.openwebui
