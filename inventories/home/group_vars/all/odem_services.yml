@@ -92,8 +92,7 @@
 # umi_enable_venv: true
 # umi_force_install: false
 
-# umi_venv_dir: "{{ ansible_user_dir }}/.venvs/umi"
-# umi_venv_bin: "{{ umi_venv_dir }}/bin/unattend_my_iso"
+# umi_venv_dir: ""   # empty = per-user resolution (~/.venvs/umi of the login user)
 
 # umi_repo_url: https://github.com/my-perfect-system/mps-services-umi.git
 # umi_repo_version: main
