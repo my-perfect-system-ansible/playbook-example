@@ -87,3 +87,14 @@
 # monitoring_wazuh_manager_indexer_password: wazuh-manager
 # monitoring_wazuh_dashboard_user: kibanaserver
 # monitoring_wazuh_dashboard_password: kibanaserver
+
+# umi_enable_packages: true
+# umi_enable_venv: true
+# umi_force_install: false
+
+# umi_venv_dir: "{{ ansible_user_dir }}/.venvs/umi"
+# umi_venv_bin: "{{ umi_venv_dir }}/bin/unattend_my_iso"
+
+# umi_repo_url: https://github.com/my-perfect-system/mps-services-umi.git
+# umi_repo_version: main
+# umi_repo_dest: "{{ user_default_repo_dir_mps }}/mps-services-umi"

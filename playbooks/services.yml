@@ -19,6 +19,7 @@
     - odem.services.docker
     # - odem.services.openvpn
     - odem.services.openwebui
+    # - odem.services.umi
     # - odem.hardening.firewall
     # - odem.hardening.apparmor
     # - odem.hardening.auditd
