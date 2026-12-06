@@ -28,7 +28,7 @@ to Ansible Galaxy as the long-term distribution path.
 
 The `odem-base`, `odem-users`, `odem-optimize`, and `odem-backup` collections were deleted (2026-11): their content merged into `odem.os` — `odem.base.identity` + `odem.users.*` into the `user` role + `plugins/filter/`, `odem.optimize.{zram,ramdisks,kmscon}` into the `tweaks` role, `odem.backup.backup` into the `backup` role. The conventions documentation lives in this file. Old GitHub URLs 301-redirect.
 
-Collections `odem-os`, `odem-terminal`, `odem-desktop`, `odem-development`, and `odem-hardening` are Fedora-ready — see [Platform support conventions](#platform-support-conventions). The remaining collections are still Debian 13 only.
+Collections `odem-os`, `odem-terminal`, `odem-desktop`, `odem-development`, and `odem-hardening` are Fedora-ready — see [Platform support conventions](#platform-support-conventions). `odem-services` is partially Fedora-ready (`docker` + `umi` declare Fedora and carry Fedora install paths); `monitoring`/`openvpn`/`openwebui` and all of `odem-alloy` are still Debian 13 only.
 
 `playbook-example/` (this repo) consolidates the **common playbooks** (inventory-agnostic, every play `hosts: all`) beside `inventories/<name>/` — one subfolder per inventory, each with its own `inventory.ini` + `ansible.cfg` — plus ALL cross-repo tooling: playbook runs, collection build/install, git ops, Galaxy publish, lint/molecule/list-roles/list-collections. `mps-container-docker/` (in the my-perfect-system org) builds the self-contained mps container image — public repo links only, local ansible provider.
 
