@@ -51,7 +51,12 @@ graph inventory='home':
 #              -K                    ask become password
 #              --check               dry-run
 #              -i inventory_local.ini    in-place apply (home inventory)
-run inventory playbook *args:
+#
+# Depends on install-repo: every run force-rebuilds + force-installs the
+# sibling collections first, so plays always execute against current
+# sources (stale installed collections were the cause of the prompt fix
+# not landing after a commit).
+run inventory playbook *args: install-repo
     scripts/run-playbook.bash "{{inventory}}" "{{playbook}}" {{args}}
 
 # Syntax-check every playbook against an inventory (scripts/check-playbooks.bash)

@@ -411,6 +411,10 @@ from `manage/` 2026-11-26 — `lint.bash` / `list-roles.bash` /
   `inventory` defaults to `home`.
 - `just run <inventory> <playbook> [args…]` — generic form; extra args pass
   through to ansible-playbook (`--limit <subset>` narrows to groups/hosts).
+  **`run` depends on `install-repo`**: every playbook run force-rebuilds +
+  force-installs the sibling collections first, so plays always execute
+  against current collection sources — a committed change lands on the next
+  run without a manual rebuild.
 - `just check <inventory>` — syntax-check every playbook;
   `just graph <inventory>` — inventory tree; `just list` — inventories +
   playbooks.
