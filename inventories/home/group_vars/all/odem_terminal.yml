@@ -2,7 +2,7 @@
 # bash_enable_fun_packages: true
 # bash_enable_aliases: true
 # bash_enable_completions: true
-# bash_completions_d_install_dir: /etc/bash_completions.d
+# bash_completions_d_install_dir: /etc/bash_completion.d
 # bash_fun_packages:
 #   - cowsay
 #   - figlet
