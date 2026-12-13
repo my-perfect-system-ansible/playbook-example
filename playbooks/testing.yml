@@ -7,8 +7,10 @@
     lockdown_enable_execute: false
 
   roles:
-    - odem.desktop.essentials
-    - odem.desktop.hyprland
+    - odem.terminal.bash
+    - odem.terminal.scripts
+    # - odem.desktop.essentials
+    # - odem.desktop.hyprland
     # - odem.desktop.trayhub
     # - odem.services.umi
 
