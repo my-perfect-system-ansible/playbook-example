@@ -91,6 +91,7 @@
 # hyprland_enable_backports: true
 # hyprland_enable_copr: true
 # hyprland_enable_config: true
+# hyprland_enable_trayhub: true
 # hyprland_default_release: trixie-backports
 # hyprland_backports_uri: http://deb.debian.org/debian
 # hyprland_packages:

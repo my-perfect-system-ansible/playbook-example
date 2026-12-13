@@ -50,6 +50,11 @@
 # omp_installer_url: "https://omp.sh/install"
 # omp_installer_path: /tmp/omp-install.sh
 # omp_cli_bin: .local/bin/omp
+# omp_enable_plugins: true
+# omp_plugin_marketplaces:
+#   - DietrichGebert/ponytail
+# omp_plugins:
+#   - ponytail@ponytail
 
 # unity_enable_vscode: true
 # unity_key_url: "https://hub.unity3d.com/linux/keys/public"
