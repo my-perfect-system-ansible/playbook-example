@@ -69,6 +69,7 @@
 # gdb_gdbrpc_repo_url: https://github.com/some-random-tools/gdbrpc.git
 # gdb_gdbrpc_repo_dest: "{{ user_default_repo_dir }}/some-random-tools/gdbrpc"
 # gdb_gdbrpc_repo_version: main
+# gdb_gdbrpc_venv_python: python3
 # gdb_plugin_repos:
 #   peda:
 #     url: https://github.com/longld/peda.git
