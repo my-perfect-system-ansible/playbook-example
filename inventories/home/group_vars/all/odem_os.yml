@@ -145,6 +145,7 @@ user_roles_default:
   desktop_kanata: true
   os_backup: true
   development_opencode: true
+  development_gdb: true
   development_lmstudio: true
   development_espidf: true
   development_dotnet: true
