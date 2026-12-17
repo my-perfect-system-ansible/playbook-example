@@ -56,6 +56,52 @@
 # omp_plugins:
 #   - ponytail@ponytail
 
+# gdb_enable_packages: true
+# gdb_enable_plugins: true
+# gdb_enable_heapview: true
+# gdb_enable_stackview: true
+# gdb_enable_testprograms: true
+# gdb_enable_gdbrpc: true
+# gdb_repo_url: https://github.com/my-perfect-system/mps-development-gdb.git
+# gdb_repo_dest: "{{ user_default_repo_dir_mps }}/mps-development-gdb"
+# gdb_repo_version: main
+# gdb_repo_base: "{{ user_default_repo_dir }}"
+# gdb_gdbrpc_repo_url: https://github.com/some-random-tools/gdbrpc.git
+# gdb_gdbrpc_repo_dest: "{{ user_default_repo_dir }}/some-random-tools/gdbrpc"
+# gdb_gdbrpc_repo_version: main
+# gdb_plugin_repos:
+#   peda:
+#     url: https://github.com/longld/peda.git
+#     org: longld
+#   Pwngdb:
+#     url: https://github.com/scwuaptx/Pwngdb.git
+#     org: scwuaptx
+#   gef:
+#     url: https://github.com/hugsy/gef.git
+#     org: hugsy
+#   pwndbg:
+#     url: https://github.com/pwndbg/pwndbg.git
+#     org: pwndbg
+# gdb_packages_debian:
+#   - gdb
+#   - git
+#   - python3
+#   - python3-venv
+#   - python3-pip
+#   - gcc
+#   - libc6-dbg
+#   - python3-six
+#   - tmux
+# gdb_packages_fedora:
+#   - gdb
+#   - git
+#   - python3
+#   - python3-pip
+#   - gcc
+#   - python3-six
+#   - tmux
+# gdb_pwndbg_venv_python: python3
+
 # unity_enable_vscode: true
 # unity_key_url: "https://hub.unity3d.com/linux/keys/public"
 # unity_key_path: "/usr/share/keyrings/Unity_Technologies_ApS.gpg"

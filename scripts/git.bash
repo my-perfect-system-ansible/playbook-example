@@ -17,6 +17,7 @@ REPO_ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
 
 REPOS=(
     ../../my-perfect-system/mps-container-docker
+    ../../my-perfect-system/mps-development-gdb
     ../../my-perfect-system/mps-desktop-kanata
     ../../my-perfect-system/mps-desktop-qtile
     ../../my-perfect-system/mps-desktop-rofi

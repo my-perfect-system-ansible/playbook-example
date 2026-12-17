@@ -34,6 +34,9 @@
     # pi agent
     # - odem.development.pi
     # - odem.development.omp
+
+    # gdb heap-debugging & RE kit (mps-development-gdb)
+    - odem.development.gdb
     # - odem.alloy.install
     # - odem.alloy.host
     # - odem.alloy.docker
