@@ -1,0 +1,2 @@
+with breakpoint pending on -- break gdb-check.c:8
+
