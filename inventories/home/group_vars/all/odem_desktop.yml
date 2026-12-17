@@ -91,7 +91,6 @@
 # hyprland_enable_backports: true
 # hyprland_enable_copr: true
 # hyprland_enable_config: true
-# hyprland_enable_trayhub: true
 # hyprland_default_release: trixie-backports
 # hyprland_backports_uri: http://deb.debian.org/debian
 # hyprland_packages:
@@ -102,9 +101,9 @@
 #   - xdg-desktop-portal-hyprland
 # hyprland_packages_bar:
 #   - waybar
-# hyprland_kb_layout: us
-# hyprland_kb_variant: ""
-# hyprland_kb_options: ""
+# hyprland_kb_layout: de
+# hyprland_kb_variant: nodeadkeys
+# hyprland_kb_options: "compose:menu"
 # hyprland_config_dst: .config/hypr
 # hyprland_enable_input_rescan: true
 # hyprland_input_rescan_usb_ids: []
@@ -262,6 +261,8 @@
 
 # trayhub_enable_packages: true
 # trayhub_enable_rofi: true
+# trayhub_enable_gdbrpc: true
+# trayhub_enable_autostart: true
 # trayhub_repo_url: https://github.com/my-perfect-system/mps-desktop-trayhub.git
 # trayhub_repo_dest: "{{ user_default_repo_dir_mps }}/mps-desktop-trayhub"
 # trayhub_repo_version: main
