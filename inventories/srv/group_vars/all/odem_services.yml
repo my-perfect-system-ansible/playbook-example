@@ -85,7 +85,8 @@
 # artex_enable_install: true    # build images + start the compose stack (clone/update runs regardless)
 # artex_force_install: false    # re-run the installer even when the console health endpoint answers
 
-# Deploy the docker-compose.override.yml on SELinux enforcing hosts (:Z bind mounts
+# Deploy the docker-compose.override.yml on SELinux enforcing hosts (:z shared data,
+# :Z private keys/skills
 # + runner label=disable for the unlabeled docker.sock dial; auto-loaded by compose).
 # artex_enable_selinux_overlay: true
 
