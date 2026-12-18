@@ -7,12 +7,16 @@
     lockdown_enable_execute: false
 
   roles:
-    - odem.terminal.bash
-    - odem.terminal.scripts
+    # - odem.terminal.bash
+    # - odem.terminal.scripts
+    - odem.desktop.spotify
     # - odem.desktop.essentials
     # - odem.desktop.hyprland
     # - odem.desktop.trayhub
     # - odem.services.umi
+
+    # artex (BaaRai/ARTEX) — all-Docker installer
+    - odem.services.artex
 
     # - odem.services.docker
     # - odem.services.monitoring

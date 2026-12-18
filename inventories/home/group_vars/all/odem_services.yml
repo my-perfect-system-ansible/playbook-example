@@ -97,3 +97,24 @@
 # umi_repo_url: https://github.com/my-perfect-system/mps-services-umi.git
 # umi_repo_version: main
 # umi_repo_dest: "{{ user_default_repo_dir_mps }}/mps-services-umi"
+
+# artex_enable_install: true    # build images + start the compose stack (clone/update runs regardless)
+# artex_force_install: false    # re-run the installer even when the console health endpoint answers
+
+# Deploy the docker-compose.override.yml on SELinux enforcing hosts (:Z bind mounts
+# + runner label=disable for the unlabeled docker.sock dial; auto-loaded by compose).
+# artex_enable_selinux_overlay: true
+
+# artex_repo_url: https://github.com/BaaRai/ARTEX.git
+# artex_repo_version: main
+# artex_repo_dest: "{{ user_default_repo_dir }}/github/BaaRai/ARTEX"
+
+# The installer runs INSIDE a container (docker:cli ships Compose v2 + buildx);
+# the host needs only a Docker socket. git inside that container is for the
+# version stamp (git describe). bash: install.sh needs it (docker:cli is Alpine).
+# artex_install_image: docker:cli
+# artex_install_container_setup: apk add --no-cache bash git
+
+# Console URL for the installed-check + result message (ARTEX_BIND_ADDR
+# defaults to 127.0.0.1 — remote access needs an .env override + firewall).
+# artex_console_url: http://127.0.0.1:8787
