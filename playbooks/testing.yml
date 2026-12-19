@@ -11,18 +11,20 @@
     # - odem.terminal.scripts
     - odem.desktop.spotify
     # - odem.desktop.essentials
+    # - odem.desktop.grubmenu
+    # - odem.desktop.lightdm
     # - odem.desktop.hyprland
     # - odem.desktop.trayhub
     # - odem.services.umi
 
     # artex (BaaRai/ARTEX) — all-Docker installer
-    - odem.services.artex
+    # - odem.services.artex
 
     # - odem.services.docker
     # - odem.services.monitoring
     # - odem.services.openwebui
     # - odem.os.backup
-    
+
     # odem.os tweaks (former odem.optimize)
     # - odem.os.tweaks
     # odem.hardening
@@ -34,13 +36,13 @@
 
     # hyprland wayland compositor
     # - odem.desktop.hyprland
-    
+
     # pi agent
     # - odem.development.pi
     # - odem.development.omp
 
     # gdb heap-debugging & RE kit (mps-development-gdb)
-    - odem.development.gdb
+    # - odem.development.gdb
     # - odem.alloy.install
     # - odem.alloy.host
     # - odem.alloy.docker

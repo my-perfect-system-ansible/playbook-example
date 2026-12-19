@@ -6,6 +6,20 @@
 #   sudo dnf install -y python3.13
 ansible_python_interpreter: /usr/bin/python3.13
 
+# hyprland — USB input rescue: devices the helper re-probes at login.
+# The Lenovo USB-C Dock Gen2's upstream USB2 hub (17ef:a392) — resetting it
+# re-enumerates the whole dock tree (Naga, K95, dock audio); fresh
+# Hyprland logins start frozen without this. Mirrors srv's dsktest —
+# local-mode runs on this box (testvm == hive) render the same set.
+hyprland_input_rescan_usb_ids:
+  - "17ef:a392"
+
+# kanata — keep off (2026-11-28 decision). Its EVIOCGRAB races the
+# hyprland-usb-rescan re-probe for the fresh event nodes (~5s re-attach
+# window, during which in-session keyboard input dies); any role run
+# re-enables the unit via the kanata_enable_service default otherwise.
+kanata_enable_service: false
+
 #  alloy
 base_custom_labels: "mps_alloy_os_name=debian13,mps_alloy_systype=hw,mps_alloy_physloc=de"
 base_remote_prometheus_url: "http://blackbeard.tortuga.lokal:9090/api/v1/write"

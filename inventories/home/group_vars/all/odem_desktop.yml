@@ -104,9 +104,12 @@
 # hyprland_kb_layout: de
 # hyprland_kb_variant: nodeadkeys
 # hyprland_kb_options: "compose:menu"
+# hyprland_spotify_cmd_debian: "pgrep -x spotify >/dev/null || spotify"
+# hyprland_spotify_cmd_fedora: "pgrep -x spotify >/dev/null || flatpak run com.spotify.Client"
 # hyprland_config_dst: .config/hypr
 # hyprland_enable_input_rescan: true
 # hyprland_input_rescan_usb_ids: []
+# hyprland_bar_enable_usb_rescan: true
 
 # grubmenu_themes_dir: /boot/grub/themes
 # grubmenu_icons_dir: /boot/grub/icons

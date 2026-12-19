@@ -18,7 +18,7 @@
     # - odem.alloy.sms
     - odem.services.docker
     # - odem.services.openvpn
-    - odem.services.openwebui
+    # - odem.services.openwebui
     # - odem.services.artex
     # - odem.services.umi
     # - odem.hardening.firewall
