@@ -7,7 +7,7 @@
     lockdown_enable_execute: false
 
   roles:
-    # - odem.terminal.bash
+    - odem.terminal.bash
     # - odem.terminal.scripts
     # - odem.services.umi
 
@@ -30,9 +30,9 @@
 
     # - odem.desktop.spotify
     # - odem.desktop.essentials
-    - odem.desktop.grubmenu
-    - odem.desktop.lightdm
-    - odem.desktop.hyprland
+    # - odem.desktop.grubmenu
+    # - odem.desktop.lightdm
+    # - odem.desktop.hyprland
     # - odem.desktop.trayhub
 
     # pi agent
