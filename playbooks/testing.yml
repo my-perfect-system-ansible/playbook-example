@@ -9,12 +9,6 @@
   roles:
     # - odem.terminal.bash
     # - odem.terminal.scripts
-    - odem.desktop.spotify
-    # - odem.desktop.essentials
-    # - odem.desktop.grubmenu
-    # - odem.desktop.lightdm
-    # - odem.desktop.hyprland
-    # - odem.desktop.trayhub
     # - odem.services.umi
 
     # artex (BaaRai/ARTEX) — all-Docker installer
@@ -34,8 +28,12 @@
     # - odem.hardening.aide
     # - odem.hardening.lockdown
 
-    # hyprland wayland compositor
-    # - odem.desktop.hyprland
+    # - odem.desktop.spotify
+    # - odem.desktop.essentials
+    - odem.desktop.grubmenu
+    - odem.desktop.lightdm
+    - odem.desktop.hyprland
+    # - odem.desktop.trayhub
 
     # pi agent
     # - odem.development.pi
