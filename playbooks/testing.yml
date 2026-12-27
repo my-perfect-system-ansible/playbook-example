@@ -7,7 +7,7 @@
     lockdown_enable_execute: false
 
   roles:
-    - odem.terminal.bash
+    # - odem.terminal.bash
     # - odem.terminal.scripts
     # - odem.services.umi
 
@@ -38,6 +38,10 @@
     # pi agent
     # - odem.development.pi
     # - odem.development.omp
+
+    # unity hub + vscode (official per-family repos) and .NET SDK
+    - odem.development.unity
+    - odem.development.dotnet
 
     # gdb heap-debugging & RE kit (mps-development-gdb)
     # - odem.development.gdb
